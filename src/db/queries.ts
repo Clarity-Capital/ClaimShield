@@ -5,7 +5,7 @@ import type { InferInsertModel } from 'drizzle-orm';
 
 // Type definitions for database operations
 export type AppraisalInsert = InferInsertModel<typeof appraisals>;
-export type AppraisalUpdate = Partial<Omit<AppraisalInsert, 'id' | 'createdAt'>>;
+export type AppraisalUpdate = Partial<Omit<AppraisalInsert, 'id' | 'createdAt' | 'updatedAt'>>;
 export type PaymentInsert = InferInsertModel<typeof payments>;
 
 // User queries
