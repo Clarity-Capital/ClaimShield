@@ -1,6 +1,12 @@
 import { db } from './index';
 import { appraisals, users, payments, vehicleImages } from './schema';
 import { eq, desc } from 'drizzle-orm';
+import type { InferInsertModel } from 'drizzle-orm';
+
+// Type definitions for database operations
+export type AppraisalInsert = InferInsertModel<typeof appraisals>;
+export type AppraisalUpdate = Partial<Omit<AppraisalInsert, 'id' | 'createdAt'>>;
+export type PaymentInsert = InferInsertModel<typeof payments>;
 
 // User queries
 export async function createUser(clerkId: string, email: string, name?: string) {
@@ -16,7 +22,7 @@ export async function getUserByClerkId(clerkId: string) {
 }
 
 // Appraisal queries
-export async function createAppraisal(data: any) {
+export async function createAppraisal(data: AppraisalInsert) {
   return await db.insert(appraisals).values(data).returning();
 }
 
@@ -30,7 +36,7 @@ export async function getAppraisalsByUserId(userId: string) {
     .orderBy(desc(appraisals.createdAt));
 }
 
-export async function updateAppraisal(id: number, data: any) {
+export async function updateAppraisal(id: number, data: AppraisalUpdate) {
   return await db.update(appraisals)
     .set({ ...data, updatedAt: new Date() })
     .where(eq(appraisals.id, id))
@@ -38,7 +44,7 @@ export async function updateAppraisal(id: number, data: any) {
 }
 
 // Payment queries
-export async function createPayment(data: any) {
+export async function createPayment(data: PaymentInsert) {
   return await db.insert(payments).values(data).returning();
 }
 
