@@ -1,6 +1,58 @@
 import { db } from './index';
 import { appraisals, users, payments, vehicleImages } from './schema';
 import { eq, desc } from 'drizzle-orm';
+import type { CalculationFactors } from '@/types/appraisal';
+
+// Type definitions for database operations
+export interface CreateAppraisalData {
+  userId: string;
+  year: number;
+  make: string;
+  model: string;
+  mileage: number;
+  vin?: string;
+  preAccidentValue: string;
+  accidentDate: Date;
+  damageDescription: string;
+  repairCost: string;
+  severity: string;
+  structuralDamage: boolean;
+  airbagDeployment: boolean;
+  previousAccidents: number;
+  diminishedValue: string;
+  calculationFactors: CalculationFactors;
+  methodology: string;
+  status: string;
+}
+
+export interface UpdateAppraisalData {
+  year?: number;
+  make?: string;
+  model?: string;
+  mileage?: number;
+  vin?: string;
+  preAccidentValue?: string;
+  accidentDate?: Date;
+  damageDescription?: string;
+  repairCost?: string;
+  severity?: string;
+  structuralDamage?: boolean;
+  airbagDeployment?: boolean;
+  previousAccidents?: number;
+  diminishedValue?: string;
+  calculationFactors?: CalculationFactors;
+  methodology?: string;
+  status?: string;
+  pdfUrl?: string;
+}
+
+export interface CreatePaymentData {
+  userId: string;
+  appraisalId: number;
+  stripePaymentIntentId: string;
+  amount: string;
+  status: string;
+}
 
 // User queries
 export async function createUser(clerkId: string, email: string, name?: string) {
@@ -16,7 +68,7 @@ export async function getUserByClerkId(clerkId: string) {
 }
 
 // Appraisal queries
-export async function createAppraisal(data: any) {
+export async function createAppraisal(data: CreateAppraisalData) {
   return await db.insert(appraisals).values(data).returning();
 }
 
@@ -30,7 +82,7 @@ export async function getAppraisalsByUserId(userId: string) {
     .orderBy(desc(appraisals.createdAt));
 }
 
-export async function updateAppraisal(id: number, data: any) {
+export async function updateAppraisal(id: number, data: UpdateAppraisalData) {
   return await db.update(appraisals)
     .set({ ...data, updatedAt: new Date() })
     .where(eq(appraisals.id, id))
@@ -38,7 +90,7 @@ export async function updateAppraisal(id: number, data: any) {
 }
 
 // Payment queries
-export async function createPayment(data: any) {
+export async function createPayment(data: CreatePaymentData) {
   return await db.insert(payments).values(data).returning();
 }
 

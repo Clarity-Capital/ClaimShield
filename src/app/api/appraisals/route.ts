@@ -12,14 +12,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const body: AppraisalInput & { userId: string } = await request.json();
+    const body: AppraisalInput = await request.json();
 
     // Calculate diminished value
     const result = calculateDiminishedValue(body);
 
-    // Save to database
+    // Save to database using authenticated user ID (not from request body)
     const [appraisal] = await createAppraisal({
-      userId: body.userId,
+      userId: clerkUserId,
       year: body.year,
       make: body.make,
       model: body.model,
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Error creating appraisal:', error);
     return NextResponse.json(
-      { error: 'Failed to create appraisal', message: error instanceof Error ? error.message : 'Unknown error' },
+      { error: 'Failed to create appraisal' },
       { status: 500 }
     );
   }
