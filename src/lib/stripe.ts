@@ -1,15 +1,21 @@
 import Stripe from 'stripe';
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('STRIPE_SECRET_KEY is not set');
-}
+// Stripe is optional - if not configured, payment features will not work
+// but core appraisal functionality will still be available
+const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: '2024-04-10',
-  typescript: true,
-});
+// Create Stripe instance only if key is available
+export const stripe = stripeSecretKey
+  ? new Stripe(stripeSecretKey, {
+      apiVersion: '2023-10-16',
+      typescript: true,
+    })
+  : null;
 
 export async function createPaymentIntent(amount: number, metadata: Record<string, string>) {
+  if (!stripe) {
+    throw new Error('Stripe is not configured. Please set STRIPE_SECRET_KEY environment variable.');
+  }
   return await stripe.paymentIntents.create({
     amount: Math.round(amount * 100), // Convert to cents
     currency: 'usd',
@@ -21,5 +27,8 @@ export async function createPaymentIntent(amount: number, metadata: Record<strin
 }
 
 export async function retrievePaymentIntent(paymentIntentId: string) {
+  if (!stripe) {
+    throw new Error('Stripe is not configured. Please set STRIPE_SECRET_KEY environment variable.');
+  }
   return await stripe.paymentIntents.retrieve(paymentIntentId);
 }

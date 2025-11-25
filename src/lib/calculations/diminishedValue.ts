@@ -60,7 +60,7 @@ export function calculateDiminishedValue(input: AppraisalInput): AppraisalResult
   
   // Calculate final diminished value (cap at 60% of pre-accident value)
   const diminishedValue = Math.round(
-    Math.min(input.preAccidentValue * Math.min(effectivePercentage, 0.60), input.preAccidentValue * 0.60)
+    input.preAccidentValue * Math.min(effectivePercentage, 0.60)
   );
   
   const factors: CalculationFactors = {

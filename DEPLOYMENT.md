@@ -53,7 +53,9 @@ Before deploying, ensure you have accounts for:
    ```bash
    npm install --legacy-peer-deps
    ```
-   > Note: `--legacy-peer-deps` is required due to React 19 compatibility
+   > ⚠️ **Note:** The `--legacy-peer-deps` flag is used due to peer dependency conflicts with React 19 and some packages.
+   > This is a known compatibility issue that may be resolved in future package updates.
+   > Review the output of `npm install` for warnings. For more information, see [npm documentation on peer dependencies](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#peerdependencies).
 
 3. **Create `.env.local`**:
    ```bash
@@ -73,7 +75,8 @@ Before deploying, ensure you have accounts for:
    NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/dashboard
    NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/dashboard
 
-   # Stripe (optional)
+   # Stripe (optional - required for payment features)
+   # Note: If not configured, payment features will not work but core appraisal functionality will still be available
    STRIPE_SECRET_KEY=sk_test_[YOUR_KEY]
    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_[YOUR_KEY]
 

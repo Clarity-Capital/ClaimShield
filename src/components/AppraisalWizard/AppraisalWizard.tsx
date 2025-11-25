@@ -9,7 +9,10 @@ interface AppraisalWizardProps {
   userId: string;
 }
 
-export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
+// Type for form field values that can be set
+type FormFieldValue = string | number | boolean | undefined;
+
+export default function AppraisalWizard({ userId: _userId }: AppraisalWizardProps) {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -20,7 +23,7 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
     previousAccidents: 0,
   });
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = (field: string, value: FormFieldValue) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -32,7 +35,7 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
       const response = await fetch('/api/appraisals', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, userId }),
+        body: JSON.stringify(formData),
       });
 
       if (!response.ok) throw new Error('Failed to create appraisal');
@@ -58,7 +61,7 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
           New Diminished Value Appraisal
         </h1>
         <p className="mt-2 text-gray-600">
-          Complete all fields to calculate your vehicle's diminished value
+          Complete all fields to calculate your vehicle&apos;s diminished value
         </p>
       </div>
 
@@ -95,7 +98,7 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
                     min="1990"
                     max={new Date().getFullYear() + 1}
                     value={formData.year || ''}
-                    onChange={(e) => handleChange('year', parseInt(e.target.value))}
+                    onChange={(e) => handleChange('year', parseInt(e.target.value, 10))}
                     className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
@@ -108,7 +111,7 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
                     required
                     min="0"
                     value={formData.mileage || ''}
-                    onChange={(e) => handleChange('mileage', parseInt(e.target.value))}
+                    onChange={(e) => handleChange('mileage', parseInt(e.target.value, 10))}
                     className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
@@ -250,29 +253,31 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div className="space-y-4">
-                <label className="flex items-center">
+                <div className="flex items-center">
                   <input
+                    id="structural-damage"
                     type="checkbox"
                     checked={formData.structuralDamage || false}
                     onChange={(e) => handleChange('structuralDamage', e.target.checked)}
                     className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                   />
-                  <span className="ml-2 text-sm text-gray-700">
+                  <label htmlFor="structural-damage" className="ml-2 text-sm text-gray-700">
                     Structural/Frame Damage
-                  </span>
-                </label>
+                  </label>
+                </div>
 
-                <label className="flex items-center">
+                <div className="flex items-center">
                   <input
+                    id="airbag-deployment"
                     type="checkbox"
                     checked={formData.airbagDeployment || false}
                     onChange={(e) => handleChange('airbagDeployment', e.target.checked)}
                     className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                   />
-                  <span className="ml-2 text-sm text-gray-700">
+                  <label htmlFor="airbag-deployment" className="ml-2 text-sm text-gray-700">
                     Airbag Deployment
-                  </span>
-                </label>
+                  </label>
+                </div>
               </div>
 
               <div>
@@ -284,7 +289,7 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
                   required
                   min="0"
                   value={formData.previousAccidents || 0}
-                  onChange={(e) => handleChange('previousAccidents', parseInt(e.target.value))}
+                  onChange={(e) => handleChange('previousAccidents', parseInt(e.target.value, 10))}
                   className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
               </div>
