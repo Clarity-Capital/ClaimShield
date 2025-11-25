@@ -86,10 +86,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="year" className="block text-sm font-medium text-gray-700 mb-2">
                     Year *
                   </label>
                   <input
+                    id="year"
                     type="number"
                     required
                     min="1990"
@@ -100,10 +101,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="mileage" className="block text-sm font-medium text-gray-700 mb-2">
                     Mileage *
                   </label>
                   <input
+                    id="mileage"
                     type="number"
                     required
                     min="0"
@@ -115,10 +117,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="make" className="block text-sm font-medium text-gray-700 mb-2">
                   Make *
                 </label>
                 <input
+                  id="make"
                   type="text"
                   required
                   value={formData.make || ''}
@@ -129,10 +132,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="model" className="block text-sm font-medium text-gray-700 mb-2">
                   Model *
                 </label>
                 <input
+                  id="model"
                   type="text"
                   required
                   value={formData.model || ''}
@@ -143,10 +147,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="vin" className="block text-sm font-medium text-gray-700 mb-2">
                   VIN (Optional)
                 </label>
                 <input
+                  id="vin"
                   type="text"
                   value={formData.vin || ''}
                   onChange={(e) => handleChange('vin', e.target.value)}
@@ -157,10 +162,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="preAccidentValue" className="block text-sm font-medium text-gray-700 mb-2">
                   Pre-Accident Value ($) *
                 </label>
                 <input
+                  id="preAccidentValue"
                   type="number"
                   required
                   min="0"
@@ -181,10 +187,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </h2>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="accidentDate" className="block text-sm font-medium text-gray-700 mb-2">
                   Accident Date *
                 </label>
                 <input
+                  id="accidentDate"
                   type="date"
                   required
                   value={formData.accidentDate || ''}
@@ -195,10 +202,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="repairCost" className="block text-sm font-medium text-gray-700 mb-2">
                   Repair Cost ($) *
                 </label>
                 <input
+                  id="repairCost"
                   type="number"
                   required
                   min="0"
@@ -211,10 +219,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="damageDescription" className="block text-sm font-medium text-gray-700 mb-2">
                   Damage Description *
                 </label>
                 <textarea
+                  id="damageDescription"
                   required
                   value={formData.damageDescription || ''}
                   onChange={(e) => handleChange('damageDescription', e.target.value)}
@@ -233,10 +242,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </h2>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="severity" className="block text-sm font-medium text-gray-700 mb-2">
                   Severity Level *
                 </label>
                 <select
+                  id="severity"
                   required
                   value={formData.severity}
                   onChange={(e) => handleChange('severity', e.target.value)}
@@ -250,8 +260,9 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div className="space-y-4">
-                <label className="flex items-center">
+                <label htmlFor="structuralDamage" className="flex items-center">
                   <input
+                    id="structuralDamage"
                     type="checkbox"
                     checked={formData.structuralDamage || false}
                     onChange={(e) => handleChange('structuralDamage', e.target.checked)}
@@ -262,8 +273,9 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
                   </span>
                 </label>
 
-                <label className="flex items-center">
+                <label htmlFor="airbagDeployment" className="flex items-center">
                   <input
+                    id="airbagDeployment"
                     type="checkbox"
                     checked={formData.airbagDeployment || false}
                     onChange={(e) => handleChange('airbagDeployment', e.target.checked)}
@@ -276,10 +288,11 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="previousAccidents" className="block text-sm font-medium text-gray-700 mb-2">
                   Previous Accidents *
                 </label>
                 <input
+                  id="previousAccidents"
                   type="number"
                   required
                   min="0"
