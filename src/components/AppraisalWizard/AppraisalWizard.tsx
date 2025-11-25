@@ -250,29 +250,31 @@ export default function AppraisalWizard({ userId }: AppraisalWizardProps) {
               </div>
 
               <div className="space-y-4">
-                <label className="flex items-center">
+                <div className="flex items-center">
                   <input
+                    id="structural-damage"
                     type="checkbox"
                     checked={formData.structuralDamage || false}
                     onChange={(e) => handleChange('structuralDamage', e.target.checked)}
                     className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                   />
-                  <span className="ml-2 text-sm text-gray-700">
+                  <label htmlFor="structural-damage" className="ml-2 text-sm text-gray-700">
                     Structural/Frame Damage
-                  </span>
-                </label>
+                  </label>
+                </div>
 
-                <label className="flex items-center">
+                <div className="flex items-center">
                   <input
+                    id="airbag-deployment"
                     type="checkbox"
                     checked={formData.airbagDeployment || false}
                     onChange={(e) => handleChange('airbagDeployment', e.target.checked)}
                     className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                   />
-                  <span className="ml-2 text-sm text-gray-700">
+                  <label htmlFor="airbag-deployment" className="ml-2 text-sm text-gray-700">
                     Airbag Deployment
-                  </span>
-                </label>
+                  </label>
+                </div>
               </div>
 
               <div>
